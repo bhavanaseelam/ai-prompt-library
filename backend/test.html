@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Prompt</title>
+</head>
+<body>
+
+<h2>Add Prompt</h2>
+
+<form id="promptForm">
+    <label>Title:</label><br>
+    <input type="text" id="title"><br><br>
+
+    <label>Content:</label><br>
+    <textarea id="content"></textarea><br><br>
+
+    <label>Complexity (1-10):</label><br>
+    <input type="number" id="complexity"><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+document.getElementById("promptForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    fetch("http://127.0.0.1:8000/prompts/create/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            title: document.getElementById("title").value,
+            content: document.getElementById("content").value,
+            complexity: document.getElementById("complexity").value
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert(JSON.stringify(data));
+    });
+});
+</script>
+
+</body>
+</html>
